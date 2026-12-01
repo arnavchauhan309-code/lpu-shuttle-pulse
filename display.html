@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stop-Side Walk vs. Wait Board — LPU ShuttlePulse (P05)</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="stylesheet" href="./css/display.css" />
+</head>
+<body>
+  <div class="board-wrapper">
+    <header class="board-header">
+      <div>
+        <div class="board-kicker">LPU Campus Shuttle • Stop-Side Predictability Board (P05)</div>
+        <h1 id="board-stop-title">Main Gate (Gate 1A)</h1>
+        <p id="board-stop-sub">Campus Entry &amp; Last-Mile Hub • NH-44 Entry, Gate 1A &amp; Auto Stand</p>
+      </div>
+      <div class="board-controls">
+        <select id="display-stop-select" aria-label="Select Shuttle Stop"></select>
+        <div id="board-live-clock" class="clock-pill">--:--:--</div>
+        <a href="./index.html" class="nav-back-btn">← Student Mobile View</a>
+      </div>
+    </header>
+
+    <section class="status-row">
+      <div class="board-card">
+        <div class="zone-label">Zone 2 • Last-Shuttle Departure Timestamp</div>
+        <div class="big-stat" id="board-last-time">08:48 AM</div>
+        <div class="sub-stat" id="board-last-ago">2 MINS AGO</div>
+        <p style="font-size: 0.88rem; color: #cbd5e1;">
+          If a shuttle left &lt; 2 mins ago, expect a 6–10 min gap before the next arrival.
+        </p>
+        <div class="quick-actions">
+          <button type="button" id="board-btn-departed" class="kiosk-btn">🚌 Log: Shuttle Just Left</button>
+        </div>
+      </div>
+
+      <div id="board-crowd-card" class="board-card crowd-flag-red">
+        <div class="zone-label">Zone 3 • Live Stop Crowd Indicator</div>
+        <div class="big-stat" id="board-crowd-status">PACKED / SURGE</div>
+        <div class="sub-stat" id="board-crowd-desc">Packed / Exam &amp; Event Surge</div>
+        <p style="font-size: 0.92rem;" id="board-queue-count">22+ students waiting (2+ shuttles)</p>
+        <div class="quick-actions">
+          <button type="button" class="kiosk-btn board-crowd-btn" data-level="green">Set GREEN</button>
+          <button type="button" class="kiosk-btn board-crowd-btn" data-level="amber">Set AMBER</button>
+          <button type="button" class="kiosk-btn board-crowd-btn" data-level="red">Set RED</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="table-card">
+      <div class="zone-label">Zone 1 • Live "Walk vs. Wait" Decision Table (From This Stop)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Destination Block / Gate</th>
+            <th>Direct Walk</th>
+            <th>Shuttle (Wait + Ride)</th>
+            <th>Recommended Action</th>
+          </tr>
+        </thead>
+        <tbody id="board-destinations-body"></tbody>
+      </table>
+
+      <div class="board-footer-note">
+        <span><strong>Payment Reminder:</strong> Standard UPI apps are not accepted on shuttles—keep the LPU Shuttle App open before boarding.</span>
+        <span><strong>Zero Driver Burden:</strong> Updated via student QR check-ins.</span>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./js/display.js"></script>
+</body>
+</html>

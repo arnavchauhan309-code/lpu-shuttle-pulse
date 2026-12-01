@@ -1,0 +1,708 @@
+/* =========================================================
+   LPU ShuttlePulse (P05) — Mobile-First Design System
+   ========================================================= */
+
+:root {
+  --navy: #1a365d;
+  --navy-light: #2c5282;
+  --blue: #2b6cb0;
+  --blue-soft: #ebf8ff;
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --text: #1a202c;
+  --muted: #4a5568;
+  --border: #cbd5e0;
+
+  --green: #22543d;
+  --green-bg: #c6f6d5;
+  --green-border: #38a169;
+
+  --amber: #744210;
+  --amber-bg: #fefcbf;
+  --amber-border: #d69e2e;
+
+  --red: #742a2a;
+  --red-bg: #fed7d7;
+  --red-border: #e53e3e;
+
+  --radius: 14px;
+  --shadow: 0 4px 14px rgba(26, 54, 93, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Top App Header */
+.app-header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  color: #ffffff;
+  padding: 16px 18px 18px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.header-inner {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.course-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #bee3f8;
+  margin-bottom: 4px;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-header h1 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.app-subtitle {
+  font-size: 0.85rem;
+  color: #e2e8f0;
+  margin-top: 2px;
+}
+
+.header-links {
+  display: flex;
+  gap: 6px;
+}
+
+.chip-link {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.chip-link:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Main Container */
+.container {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 14px 16px 44px;
+}
+
+/* Active Test Mission Banner */
+.mission-banner {
+  background: #fffaf0;
+  border: 1.5px solid #ed8936;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+}
+
+.mission-banner strong {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  color: #9c4221;
+}
+
+.mission-banner p {
+  font-size: 0.84rem;
+  color: #2d3748;
+  margin-top: 2px;
+}
+
+/* 5-Step Progress Bar */
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.step-pill {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 4px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  transition: all 0.15s;
+}
+
+.step-pill span {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 500;
+  margin-top: 1px;
+}
+
+.step-pill.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(26, 54, 93, 0.25);
+}
+
+.step-pill.completed {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+  color: var(--navy);
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  border: 1px solid #e2e8f0;
+  margin-bottom: 14px;
+}
+
+.step-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--blue);
+  margin-bottom: 4px;
+}
+
+.card h2 {
+  font-size: 1.2rem;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.card-desc {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+/* Form Elements */
+.field-group {
+  margin-bottom: 12px;
+}
+
+.field-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 5px;
+}
+
+select {
+  width: 100%;
+  padding: 11px 12px;
+  font-size: 0.92rem;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--text);
+  font-weight: 600;
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+
+.swap-row {
+  display: flex;
+  justify-content: center;
+  margin: -4px 0 6px;
+}
+
+.btn-swap {
+  background: var(--blue-soft);
+  color: var(--blue);
+  border: 1px solid #bee3f8;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Testing Route Presets */
+.presets-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+@media (max-width: 460px) {
+  .presets-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.preset-card {
+  text-align: left;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e0;
+  border-radius: 10px;
+  padding: 10px 11px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.preset-card:hover {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.preset-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--blue);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.preset-card strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--navy);
+  margin-bottom: 3px;
+}
+
+.preset-card small {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+/* Official LPU Routes Directory */
+.route-dir-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid var(--navy);
+  border-radius: 10px;
+  padding: 11px 12px;
+  margin-bottom: 9px;
+}
+
+.route-dir-card:last-child {
+  margin-bottom: 0;
+}
+
+.route-dir-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 3px;
+}
+
+.route-code {
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: var(--navy);
+  color: #ffffff;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.route-freq {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #9c4221;
+}
+
+.route-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.route-stops-chain {
+  font-size: 0.78rem;
+  color: var(--text);
+  margin: 4px 0;
+  line-height: 1.4;
+}
+
+.route-note {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Status Badges & Metrics */
+.crowd-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  margin: 8px 0 12px;
+}
+
+.status-green {
+  background: var(--green-bg);
+  color: var(--green);
+  border: 1.5px solid var(--green-border);
+}
+
+.status-amber {
+  background: var(--amber-bg);
+  color: var(--amber);
+  border: 1.5px solid var(--amber-border);
+}
+
+.status-red {
+  background: var(--red-bg);
+  color: var(--red);
+  border: 1.5px solid var(--red-border);
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.metric-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 11px;
+}
+
+.metric-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.metric-value {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-top: 2px;
+}
+
+.metric-sub {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* Walk vs Wait Comparison */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.compare-card {
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  background: #f8fafc;
+}
+
+.compare-card .mode-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.compare-card .mode-time {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: var(--navy);
+  margin: 4px 0;
+}
+
+.compare-card .mode-detail {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.verdict-box {
+  border-radius: 12px;
+  padding: 13px 14px;
+  margin-bottom: 14px;
+  border-left: 5px solid var(--blue);
+}
+
+.verdict-walk {
+  background: #fffaf0;
+  border-left-color: #dd6b20;
+}
+
+.verdict-wait {
+  background: #f0fff4;
+  border-left-color: #38a169;
+}
+
+.verdict-same {
+  background: var(--blue-soft);
+  border-left-color: var(--blue);
+}
+
+.verdict-box h3 {
+  font-size: 1rem;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.verdict-box p {
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.08s, opacity 0.15s;
+}
+
+.btn:active {
+  transform: scale(0.99);
+}
+
+.btn-primary {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background: #edf2f7;
+  color: var(--navy);
+}
+
+.btn-outline {
+  background: #ffffff;
+  color: var(--navy);
+  border: 1.5px solid var(--border);
+}
+
+.btn-primary-highlight {
+  background: #22543d !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 10px rgba(34, 84, 61, 0.28);
+}
+
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.btn-row-asym {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* One-Tap Crowd Buttons */
+.crowd-btn-stack {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.crowd-btn {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 12px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 800;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.crowd-btn span {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.crowd-btn-green {
+  background: var(--green-bg);
+  color: var(--green);
+  border: 2px solid var(--green-border);
+}
+
+.crowd-btn-amber {
+  background: var(--amber-bg);
+  color: var(--amber);
+  border: 2px solid var(--amber-border);
+}
+
+.crowd-btn-red {
+  background: var(--red-bg);
+  color: var(--red);
+  border: 2px solid var(--red-border);
+}
+
+/* Boarding Checklist */
+.checklist {
+  list-style: none;
+  margin: 10px 0 14px;
+}
+
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  font-size: 0.86rem;
+}
+
+.checklist input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--navy);
+}
+
+/* Live Feed & Demo Drawer */
+.feed-list {
+  list-style: none;
+}
+
+.feed-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  padding: 7px 0;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.feed-list li:last-child {
+  border-bottom: none;
+}
+
+.feed-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38a169;
+  flex-shrink: 0;
+}
+
+.feed-msg {
+  flex: 1;
+  color: var(--text);
+}
+
+.feed-time {
+  color: var(--muted);
+  font-size: 0.73rem;
+  white-space: nowrap;
+}
+
+.scenario-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.scenario-btn {
+  padding: 8px 6px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: #ffffff;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.scenario-btn.active {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+  color: var(--navy);
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: #1a202c;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transition: all 0.25s ease;
+  z-index: 999;
+  max-width: 92vw;
+  text-align: center;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}

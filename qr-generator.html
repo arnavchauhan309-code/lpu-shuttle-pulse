@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Printable Stop QR Stickers — LPU ShuttlePulse (P05)</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <style>
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      max-width: 960px;
+      margin: 18px auto;
+      padding: 0 16px 40px;
+    }
+    .qr-card {
+      background: #ffffff;
+      border: 2px dashed #2b6cb0;
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      break-inside: avoid;
+    }
+    .qr-card h3 {
+      color: #1a365d;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+    .qr-card p {
+      font-size: 0.8rem;
+      color: #4a5568;
+      margin-bottom: 12px;
+    }
+    .qr-card img {
+      width: 170px;
+      height: 170px;
+      border: 6px solid #f8fafc;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .qr-url {
+      font-family: monospace;
+      font-size: 0.7rem;
+      color: #2b6cb0;
+      word-break: break-all;
+      background: #ebf8ff;
+      padding: 5px 8px;
+      border-radius: 6px;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; }
+      .qr-grid { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header no-print">
+    <div class="header-inner" style="max-width: 960px;">
+      <div class="course-tag">CP5 / CP6 Field Testing Kit • LPU ShuttlePulse</div>
+      <div class="header-row">
+        <div>
+          <h1>Printable Stop QR Cards</h1>
+          <div class="app-subtitle">Print &amp; stick onto your physical stop board for live student testing</div>
+        </div>
+        <div class="header-links">
+          <button type="button" onclick="window.print()" class="chip-link" style="cursor:pointer;">🖨️ Print Cards</button>
+          <a href="./index.html" class="chip-link">← Back to App</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="qr-container" class="qr-grid"></main>
+
+  <script type="module">
+    import { LPU_STOPS } from "./js/data.js";
+
+    const container = document.getElementById("qr-container");
+    const baseUrl = window.location.href.replace(/qr-generator\.html.*$/, "index.html");
+
+    LPU_STOPS.forEach((stop) => {
+      const targetUrl = `${baseUrl}?stop=${encodeURIComponent(stop.id)}`;
+      const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(targetUrl)}`;
+
+      const card = document.createElement("div");
+      card.className = "qr-card";
+      card.innerHTML = `
+        <div style="font-size:0.7rem;font-weight:800;color:#2b6cb0;text-transform:uppercase;margin-bottom:4px;">
+          Scan for Walk vs. Wait &amp; Crowd Check-In
+        </div>
+        <h3>${stop.name}</h3>
+        <p>${stop.landmark}</p>
+        <img src="${qrApi}" alt="QR Code for ${stop.name}" loading="lazy" />
+        <div class="qr-url">${targetUrl}</div>
+        <div style="margin-top:10px;">
+          <a href="./index.html?stop=${stop.id}" class="btn-swap" style="text-decoration:none;display:inline-block;">
+            Test Stop Link →
+          </a>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  </script>
+</body>
+</html>

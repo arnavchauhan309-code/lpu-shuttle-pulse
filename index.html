@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LPU ShuttlePulse — Official Campus Routes, Walk vs. Wait & Crowd Check-In (P05)</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="course-tag">LPU • INT335 Design Thinking • Project P05</div>
+      <div class="header-row">
+        <div>
+          <h1>ShuttlePulse</h1>
+          <div class="app-subtitle">Official LPU Campus Routes • Walk vs. Wait</div>
+        </div>
+        <div class="header-links">
+          <a id="open-display-link" href="./display.html" class="chip-link" title="Open Stop-Side Display Board">Stop Board</a>
+          <a href="./qr-generator.html" class="chip-link" title="Generate Printable Stop QR Codes">QR Cards</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Active User Testing Mission Prompt (visible when a test route preset is clicked) -->
+    <div id="active-mission-banner" class="mission-banner hidden">
+      <strong id="mission-title">Test Scenario Active</strong>
+      <p id="mission-prompt">Decide whether to wait or walk.</p>
+    </div>
+
+    <!-- 5-Step Progress Navigation -->
+    <nav class="stepper" aria-label="Prototype User Flow Steps">
+      <button type="button" class="step-pill active" data-step="1">1. Route<span>Pick Stops</span></button>
+      <button type="button" class="step-pill" data-step="2">2. Status<span>Live Stop</span></button>
+      <button type="button" class="step-pill" data-step="3">3. Decide<span>Walk/Wait</span></button>
+      <button type="button" class="step-pill" data-step="4">4. Check-In<span>1-Tap Crowd</span></button>
+      <button type="button" class="step-pill" data-step="5">5. Ready<span>Checklist</span></button>
+    </nav>
+
+    <!-- STEP 1: Select Stop & Destination + Testing Route Presets -->
+    <section class="card step-panel" data-step="1">
+      <div class="step-kicker">Step 1 of 5 • Pre-Departure Check</div>
+      <h2>Where are you heading?</h2>
+      <p class="card-desc">Grounded in official LPU campus shuttle corridors (Gate 1A, Unipolis, Hostels &amp; Block 55–58).</p>
+
+      <div class="field-group">
+        <label for="origin-select">Current Stop / Pickup Point</label>
+        <select id="origin-select"></select>
+      </div>
+
+      <div class="swap-row">
+        <button type="button" id="btn-swap-stops" class="btn-swap">⇅ Swap Stops</button>
+      </div>
+
+      <div class="field-group">
+        <label for="dest-select">Destination Academic Block / Gate</label>
+        <select id="dest-select"></select>
+      </div>
+
+      <button type="button" id="btn-s1-next" class="btn btn-primary">Check Live Stop Status →</button>
+
+      <!-- 1-Click Testing Routes for CP5/CP6 Field Testing & Viva -->
+      <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid #edf2f7;">
+        <div class="metric-label">1-Click Testing Routes (For CP5/CP6 User Testing &amp; Demo)</div>
+        <div id="test-presets-grid" class="presets-grid"></div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Live Stop Status & Last-Shuttle Timestamp -->
+    <section class="card step-panel hidden" data-step="2">
+      <div class="step-kicker">Step 2 of 5 • Live Stop Telemetry</div>
+      <h2 id="s2-stop-name">Main Gate (Gate 1A)</h2>
+      <p class="card-desc" id="s2-stop-landmark">NH-44 Entry, Gate 1A &amp; E-Rickshaw Stand</p>
+
+      <div id="s2-crowd-badge" class="crowd-badge status-red">RED • Heavy Crowding</div>
+
+      <div class="metric-grid">
+        <div class="metric-box">
+          <div class="metric-label">Last Shuttle Left At</div>
+          <div class="metric-value" id="s2-last-clock">08:48 AM</div>
+          <div class="metric-sub" id="s2-last-ago">2 mins ago</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Current Queue</div>
+          <div class="metric-value" id="s2-queue-est">22+ students</div>
+          <div class="metric-sub" id="s2-report-count">14 student check-ins</div>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-outline btn-shuttle-left" style="margin-bottom: 10px;">
+        🚌 At this stop? Tap if a Shuttle Just Left
+      </button>
+
+      <div class="btn-row-asym">
+        <button type="button" id="btn-s2-back" class="btn btn-secondary">← Back</button>
+        <button type="button" id="btn-s2-next" class="btn btn-primary">Compare Walk vs. Wait →</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: Walk vs. Wait Recommendation -->
+    <section class="card step-panel hidden" data-step="3">
+      <div class="step-kicker">Step 3 of 5 • Time-Saving Decision</div>
+      <h2>Walk vs. Wait Recommendation</h2>
+      <p class="card-desc" id="s3-route-label">Main Gate (Gate 1A) → Block 55–58</p>
+
+      <div class="compare-grid">
+        <div class="compare-card">
+          <div class="mode-title">🚌 Via Shuttle</div>
+          <div class="mode-time" id="s3-shuttle-total">~25 mins</div>
+          <div class="mode-detail" id="s3-shuttle-breakdown">Wait ~16m + Ride 9m</div>
+        </div>
+        <div class="compare-card">
+          <div class="mode-title">🚶 Direct Walk</div>
+          <div class="mode-time" id="s3-walk-total">18 mins</div>
+          <div class="mode-detail">Guaranteed arrival time</div>
+        </div>
+      </div>
+
+      <div id="s3-verdict-box" class="verdict-box verdict-walk">
+        <h3 id="s3-verdict-title">WALK NOW — Save ~7 mins</h3>
+        <p id="s3-verdict-reason">A shuttle just departed and crowd is packed.</p>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="btn-choose-walk" class="btn btn-primary">🚶 I'll Walk Now</button>
+        <button type="button" id="btn-choose-wait" class="btn btn-primary">🚌 I'll Wait at Stop</button>
+      </div>
+      <div style="margin-top: 8px;">
+        <button type="button" id="btn-s3-back" class="btn btn-secondary">← Back to Stop Status</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: One-Tap Crowd Check-In -->
+    <section class="card step-panel hidden" data-step="4">
+      <div class="step-kicker">Step 4 of 5 • Help Fellow Students (2 Seconds)</div>
+      <h2>Update Queue at <span id="s4-stop-title">Main Gate</span></h2>
+      <p class="card-desc">Standing at the stop? Tap the crowd level you see right now so students still in hostels know whether to walk.</p>
+
+      <div class="crowd-btn-stack">
+        <button type="button" class="crowd-btn crowd-btn-green" data-level="green">
+          🟢 Empty / Low Crowd
+          <span>Seats available now</span>
+        </button>
+        <button type="button" class="crowd-btn crowd-btn-amber" data-level="amber">
+          🟡 Moderate Queue
+          <span>~1 shuttle wait (5–10 mins)</span>
+        </button>
+        <button type="button" class="crowd-btn crowd-btn-red" data-level="red">
+          🔴 Packed / Overcrowded
+          <span>2+ shuttles full • Faster to walk</span>
+        </button>
+      </div>
+
+      <button type="button" class="btn btn-outline btn-shuttle-left" style="margin-bottom: 8px;">
+        🚌 Shuttle Just Departed (Reset Timestamp)
+      </button>
+      <button type="button" id="btn-s4-skip" class="btn btn-secondary">Skip to Boarding Checklist →</button>
+    </section>
+
+    <!-- STEP 5: Boarding Readiness & Payment Friction Checklist -->
+    <section class="card step-panel hidden" data-step="5">
+      <div class="step-kicker">Step 5 of 5 • Action &amp; Boarding Readiness</div>
+      <h2 id="s5-choice-title">Waiting at Main Gate</h2>
+      <p class="card-desc" id="s5-choice-sub">Complete these quick checks so you board smoothly:</p>
+
+      <div id="s5-boarding-card">
+        <ul class="checklist">
+          <li>
+            <input type="checkbox" id="chk-app" />
+            <label for="chk-app">
+              <strong>Pre-open the LPU Shuttle App now</strong><br />
+              Standard UPI apps (GPay/PhonePe) are not accepted on shuttles—load the shuttle wallet before boarding to avoid weak-signal delays.
+            </label>
+          </li>
+          <li>
+            <input type="checkbox" id="chk-bag" />
+            <label for="chk-bag">
+              <strong>Keep backpack on lap during peak hours</strong><br />
+              Frees up seating capacity when queues are Amber or Red.
+            </label>
+          </li>
+          <li>
+            <input type="checkbox" id="chk-cutoff" />
+            <label for="chk-cutoff">
+              <strong>Set a walk-cutoff timer</strong><br />
+              If no shuttle arrives within the estimated wait window, start walking immediately so you do not miss attendance.
+            </label>
+          </li>
+        </ul>
+      </div>
+
+      <div id="s5-walking-card" class="hidden">
+        <div class="verdict-box verdict-wait">
+          <h3>You Are Ahead of the Queue</h3>
+          <p>By starting your walk early instead of waiting at an overcrowded stop, you avoid uncertain shuttle bunching and reach class predictably.</p>
+        </div>
+      </div>
+
+      <button type="button" id="btn-restart" class="btn btn-primary">Test Another Route</button>
+    </section>
+
+    <!-- Official LPU Campus Shuttle Corridors Directory -->
+    <section class="card">
+      <div class="step-kicker">LPU Campus Shuttle Corridors Reference</div>
+      <p class="card-desc" style="margin-bottom: 10px;">
+        Stops mapped from LPU's official campus shuttle network (Main Gate 1A, Baldev Raj Mittal Unipolis, GH 1–6, BH 1–8 &amp; Apartments, Block 30, Block 34, Block 55–58).
+      </p>
+      <div id="official-routes-list"></div>
+    </section>
+
+    <!-- Live Campus Activity & Demo Scenario Switcher -->
+    <section class="card">
+      <div class="step-kicker">Live Crowd Feed &amp; Testing Controls</div>
+      <ul id="live-feed-list" class="feed-list"></ul>
+
+      <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid #edf2f7;">
+        <div class="metric-label">Simulate Campus Condition (For CP5/CP6 Testing &amp; Viva)</div>
+        <div class="scenario-bar">
+          <button type="button" class="scenario-btn" data-scenario="normal">Normal Hours</button>
+          <button type="button" class="scenario-btn active" data-scenario="peak">8:50 AM Rush</button>
+          <button type="button" class="scenario-btn" data-scenario="surge">Exam / Navratri</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

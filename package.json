@@ -1,0 +1,19 @@
+{
+  "name": "lpu-shuttle-pulse-p05",
+  "version": "1.1.0",
+  "description": "INT335 Design Thinking (P05: Waiting for the Shuttle) - Official LPU Campus & Last-Mile Routes, Walk vs. Wait & Crowd Predictability Prototype",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx --yes serve . -l 3000",
+    "dev": "npx --yes serve . -l 3000"
+  },
+  "keywords": [
+    "design-thinking",
+    "lpu",
+    "int335",
+    "campus-shuttle",
+    "prototype",
+    "civic-tech"
+  ],
+  "license": "MIT"
+}
